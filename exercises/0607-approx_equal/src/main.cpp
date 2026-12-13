@@ -1,18 +1,27 @@
+// C++14/17/20 version
 #include <algorithm>  // for std::max
-#include <cmath>      // for std::abs
 #include <iostream>
 
-// Return true if the difference between a and b is within epsilon percent of the larger of a and b
-bool approximatelyEqualRel(double a, double b, double relEpsilon)
+// Our own constexpr implementation of std::abs (for use in C++14/17/20)
+// In C++23, use std::abs
+// constAbs() can be called like a normal function, but can handle different types of values (e.g. int, double, etc...)
+template <typename T>
+constexpr T constAbs(T x)
 {
-    return std::abs(a - b) <= std::max(std::abs(a), std::abs(b)) * relEpsilon;
+    return x < 0 ? -x : x;
+}
+
+// Return true if the difference between a and b is within epsilon percent of the larger of a and b
+constexpr bool approximatelyEqualRel(double a, double b, double relEpsilon)
+{
+    return constAbs(a - b) <= std::max(std::abs(a), std::abs(b)) * relEpsilon;
 }
 
 // Return true if the difference between a and b is less than or equal to absEpsilon, or within relEpsilon percent of the larger of a and b
-bool approximatelyEqualAbsRel(double a, double b, double absEpsilon, double relEpsilon)
+constexpr bool approximatelyEqualAbsRel(double a, double b, double absEpsilon, double relEpsilon)
 {
     // Check if the numebers are really close -- needed when comparing numbers near zero
-    if (std::abs(a - b) <= absEpsilon)
+    if (constAbs(a - b) <= absEpsilon)
         return true;
 
     // Otherwise fall back to Knuth's algorithm
@@ -34,6 +43,9 @@ int main()
 
     std::cout << approximatelyEqualAbsRel(a, 1.0, absEps, relEps) << '\n';        // compare "almost 1.0" to 1.0
     std::cout << approximatelyEqualAbsRel(a - 1.0, 0.0, absEps, relEps) << '\n';  // compare "almost 0.0" to 0.0
+
+    constexpr bool same { approximatelyEqualAbsRel(a, 1.0, absEps, relEps) };
+    std::cout << same << '\n';
 
     return 0;
 }
