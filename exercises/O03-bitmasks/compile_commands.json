@@ -8,6 +8,7 @@
       "-pedantic",
       "-pedantic-errors",
       "-Wall",
+      "-Wshadow",
       "-Werror",
       "-Wextra",
       "-Weffc++",
