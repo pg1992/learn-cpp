@@ -1,0 +1,27 @@
+[
+  {
+    "file": "src/main.cpp",
+    "arguments": [
+      "/usr/bin/clang++",
+      "-c",
+      "-ggdb3",
+      "-pedantic",
+      "-pedantic-errors",
+      "-Wall",
+      "-Wshadow",
+      "-Werror",
+      "-Wextra",
+      "-Weffc++",
+      "-Wconversion",
+      "-Wsign-conversion",
+      "-std=c++23",
+      "-I./include/",
+      "-I/usr/include/eigen3",
+      "src/main.cpp",
+      "-o",
+      "obj/main.o"
+    ],
+    "directory": "/home/hefesto/src/tutorial/cpp/learn-cpp/exercises/08x3-hilo",
+    "output": "obj/main.o"
+  }
+]
