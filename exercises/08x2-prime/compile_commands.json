@@ -1,0 +1,26 @@
+[
+  {
+    "file": "src/main.cpp",
+    "arguments": [
+      "/usr/bin/clang++",
+      "-c",
+      "-ggdb3",
+      "-pedantic",
+      "-pedantic-errors",
+      "-Wall",
+      "-Wshadow",
+      "-Werror",
+      "-Wextra",
+      "-Weffc++",
+      "-Wconversion",
+      "-Wsign-conversion",
+      "-std=c++23",
+      "-I./include/",
+      "src/main.cpp",
+      "-o",
+      "obj/main.o"
+    ],
+    "directory": "/home/hefesto/src/tutorial/cpp/learn-cpp/exercises/0815-global_random_numbers",
+    "output": "obj/main.o"
+  }
+]
