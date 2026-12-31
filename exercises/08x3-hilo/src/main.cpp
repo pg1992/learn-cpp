@@ -1,88 +1,63 @@
 #include "Random.h"
-
 #include <iostream>
 
-bool CorrectGuess(int guess, int rnd_num)
+// Returns true if the user won, false if they lost
+// We don't use the return value in this program, but it doesn't add complexity to have it, and may be useful in a future update
+// (e.g. if we wanted to move the won/lost messages out of the function, or conditionalize other behavior based on won/lost)
+bool playHiLo(int guesses, int min, int max)
 {
-    bool correct{ false };
-    if (guess < rnd_num)
+    std::cout << "Let's play a game. I'm thinking of a number between " << min << " and " << max << ". You have " << guesses << " tries to guess what it is.\n";
+    const int number { Random::get(min, max) };
+
+    // Loop through all of the guesses
+    for (int count{ 1 }; count <= guesses; ++count)
     {
-        correct = false;
-        std::cout << "Your guess is too low\n";
-    }
-    else if (guess > rnd_num)
-    {
-        correct = false;
-        std::cout << "Your guess is too high\n";
-    }
-    else
-    {
-        correct = true;
-        std::cout << "Correct! You win!\n";
+        std::cout << "Guess #" << count << ": ";
+
+        int guess{};
+        std::cin >> guess;
+
+        if (guess > number)
+            std::cout << "Your guess is too high.\n";
+        else if (guess < number)
+            std::cout << "Your guess is too low.\n";
+        else  // guess == number, so the user won
+        {
+            std::cout << "Correct! You win!\n";
+            return true;
+        }
     }
 
-    return correct;
+    std::cout << "Sorry, you lose. The correct number was " << number << '\n';
+    return false;
 }
 
-char GetOption()
+bool playAgain()
 {
-    char option{};
-
-    while (option != 'y' && option != 'n')
+    // Keep asking the user if they want to play again until they pick y or n.
+    while (true)
     {
+        char ch{};
         std::cout << "Would you like to play again (y/n)? ";
-        std::cin >> option;
+        std::cin >> ch;
+
+        switch (ch) {
+            case 'y': return true;
+            case 'n': return false;
+        }
     }
-
-    return option;
-}
-
-int GetGuess(int num)
-{
-    std::cout << "Guess #" << num << ": ";
-    int guess{};
-    std::cin >> guess;
-
-    return guess;
 }
 
 int main()
 {
-    int num_guess{ 1 };
-    int rnd_num{};
-    int guess{};
-    const int max_tries{ 7 };
+    constexpr int guesses { 7 };  // the user has this many guesses
+    constexpr int min     { 1 };
+    constexpr int max     { 100 };
 
-    while (true)
+    do
     {
-        if (num_guess == 1)
-        {
-            std::cout << "Let's play a game. I'm thinking of a number between 1 and 100. You have " << max_tries << " tries to guess what it is.\n";
-            rnd_num = Random::get(1, 100);
-        }
-        guess = GetGuess(num_guess);
-        if (CorrectGuess(guess, rnd_num))
-        {
-            num_guess = 1;
-            if (GetOption() == 'y')
-                continue;
-            else
-                break;
-        }
-        else
-        {
-            num_guess++;
-            if (num_guess > max_tries)
-            {
-                num_guess = 1;
-                std::cout << "Sorry, you lose. The correct number was " << rnd_num << ".\n";
-                if (GetOption() == 'y')
-                    continue;
-                else
-                    break;
-            }
-        }
-    }
+        playHiLo(guesses, min, max);
+    } while (playAgain());
 
     return 0;
 }
